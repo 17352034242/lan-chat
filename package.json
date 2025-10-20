@@ -4,7 +4,9 @@
   "description": "局域网聊天与文件传输系统",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:css": "tailwindcss -c tailwind.config.js -i ./src/styles/tailwind.css -o ./assets/tailwind.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i ./src/styles/tailwind.css -o ./assets/tailwind.css --watch"
   },
   "dependencies": {
     "express": "^4.18.2",
@@ -13,5 +15,11 @@
     "multer": "^1.4.5-lts.1",
     "bcrypt": "^5.1.0",
     "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "daisyui": "^4.12.14",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14"
   }
-} 
+}
