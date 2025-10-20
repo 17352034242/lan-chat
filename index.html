@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN" data-theme="light">
 <head>
     <title>局域网聊天系统</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
     <style>
         body {
             margin: 0;
@@ -438,7 +441,7 @@
         .login-container {
             position: fixed;
             top: 0;
-            left: 200px;
+            left: 0;
             right: 0;
             bottom: 0;
             background: rgba(0, 0, 0, 0.5);
@@ -743,14 +746,18 @@
         </div>
     </div>
 
-    <div class="sidebar">
+    <div class="drawer lg:drawer-open h-screen w-screen">
+      <input id="app-drawer" type="checkbox" class="drawer-toggle" />
+      <div class="drawer-side">
+        <label for="app-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
+        <aside class="sidebar w-64 min-h-full bg-base-100 border-r">
         <div>
             <div class="profile" onclick="showProfileDialog()">
                 <span class="profile-circle" id="profileIcon">B</span>
                 <span class="profile-name" id="profileName">山东众智大数据</span>
             </div>
             <div class="nav-links">
-                <ul>
+                <ul class="menu p-2">
                     <li class="selected">
                         <i class="fas fa-home"></i>
                         大家庭
@@ -776,16 +783,23 @@
                 退出登录
             </div>
         </div>
+      </aside>
     </div>
+    <div class="drawer-content flex flex-col">
     <div class="content">
-        <div class="header">
-            <div>大家庭</div>
-            <div class="online-users" onclick="toggleUsersDropdown()">
+        <div class="header navbar bg-base-100 border-b sticky top-0 z-10">
+            <div class="text-lg font-bold">大家庭</div>
+            <div class="flex items-center gap-2">
+              <label for="app-drawer" aria-label="open sidebar" class="btn btn-ghost btn-square lg:hidden" onclick="event.stopPropagation()">
+                <i class="fas fa-bars"></i>
+              </label>
+              <div class="online-users" onclick="toggleUsersDropdown()">
                 <div class="online-count">
                     <i class="fas fa-users"></i>
                     在线: <span id="userCount">0</span>
                 </div>
                 <div class="users-dropdown" id="usersDropdown"></div>
+              </div>
             </div>
         </div>
         
@@ -828,10 +842,12 @@
                     <button class="send-btn" onclick="sendMessage()">发送</button>
                 </div>
             </div>
-        </div>
-    </div>
+            </div>
+            </div>
+            </div>
+            </div>
 
-    <script>
+            <script>
         let ws;
         let currentUser;
         let currentChat = null;
